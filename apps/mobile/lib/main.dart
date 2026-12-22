@@ -1,10 +1,48 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bloompath/core/app_router.dart';
 import 'package:bloompath/core/app_theme.dart';
 
-void main() {
+const bool kUseMockAi = bool.fromEnvironment('USE_MOCK_AI');
+const bool kUseFirebaseEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR');
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await _bootstrapFirebase();
   runApp(const ProviderScope(child: BloomPathApp()));
+}
+
+Future<void> _bootstrapFirebase() async {
+  if (kUseMockAi) {
+    debugPrint('BloomPath: USE_MOCK_AI=true, skipping live Firebase init.');
+    return;
+  }
+
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp();
+    }
+  } catch (error) {
+    debugPrint(
+      'BloomPath: Firebase options not configured, continuing offline ($error).',
+    );
+    return;
+  }
+
+  if (kUseFirebaseEmulator) {
+    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? '10.0.2.2'
+        : 'localhost';
+    await FirebaseAuth.instance.useAuthEmulator(host, 9099);
+    FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
+    FirebaseFunctions.instance.useFunctionsEmulator(host, 5001);
+    debugPrint('BloomPath: Connected to Firebase Local Emulators on $host.');
+  }
 }
 
 class BloomPathApp extends ConsumerWidget {
