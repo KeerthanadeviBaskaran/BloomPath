@@ -1,16 +1,9 @@
-\---
-
+---
 title: "Handwashing at Key Moments"
-
 slug: "handwashing-at-key-moments"
-
 category: "Daily Hygiene"
-
 readTimeMinutes: 3
-
-\---
-
-
+---
 
 Handwashing is a simple daily habit that helps people stay clean and healthy. It removes germs from our hands and reduces the risk of spreading infections. Washing hands is especially important before eating or preparing food, after using the toilet and after coughing, sneezing, or touching dirty surfaces. Teaching children to wash their hands regularly can help them develop healthy habits from an early age.
 
@@ -28,7 +21,7 @@ Frequent handwashing or using harsh soaps may sometimes cause dry, itchy, or irr
 
 
 
-\## How to Practise Handwashing Correctly
+## How to Practise Handwashing Correctly
 
 
 
@@ -40,7 +33,7 @@ Rinse thoroughly under clean running water and dry your hands with a clean towel
 
 
 
-\## References
+## References
 
 
 
